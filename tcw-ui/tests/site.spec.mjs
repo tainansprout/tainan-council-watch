@@ -81,6 +81,25 @@ test.describe('靜態檔', () => {
   test('找不到的網址回 404', async ({ request }) => {
     expect((await request.get('/4th/councilor/NOTEXIST/')).status()).toBe(404)
   })
+
+  // GitHub Pages 找不到時回 404.html，由瀏覽器端的程式接手；那時沒有 /api，要整頁載入預設屆次的頁面才有資料
+  for (const [from, to] of [
+    ['/foo', '/4th/'],
+    ['/5th/district/1st/', '/4th/'],
+    ['/3rd/councilor/NOTEXIST/', '/4th/councilor/'],
+    ['/5th/interpellation/', '/4th/interpellation/']
+  ]) {
+    test(`找不到的網址 ${from} 導到 ${to}，頁面正常`, async ({ page }) => {
+      const errors = []
+      page.on('pageerror', e => errors.push(e.message))
+      await page.goto(from)
+      await page.waitForURL(url => url.pathname === to)
+      await expect(page.locator('.pageContainer').first()).toBeVisible()
+      await expect(page.locator('.error')).toHaveCount(0)
+      await page.waitForLoadState('networkidle')
+      expect(errors).toEqual([])
+    })
+  }
 })
 
 test.describe('SEO', () => {

@@ -107,6 +107,7 @@ node tools/sync-search-index.js [取樣%]       # 所有屆次的 sayit → Algo
 - sitemap 的每個網址和它的 `_payload.json` 都在（站內換頁靠 `_payload.json`，少了就壞）；找不到的網址回 404。
 - 第三、四屆每位議員頁有名字、「所有局處」總數、最新一筆質詢；每個選區頁有議員和最多的局處。預期值直接讀 `content/` 的 JSON。
 - 主要頁面沒有 JavaScript 錯誤、沒有站內請求失敗、沒有打到 `/api`。
+- 找不到的網址（屆次、議員 id 打錯）會整頁載入預設屆次的對應頁面，頁面正常。頁面資料拿不到時用 `composables/useDataFallback.js` 的 `leaveBrokenPage()`，不要用 `navigateTo`（正式站沒有 `/api`，站內換頁過去那一頁也沒資料）。
 - 互動：導覽列和選區頁點進議員頁（不重新載入）、議員頁點局處篩選和捲到底載入更多、選區頁「顯示所有局處」、第三屆質詢卡片打開議事錄原文、頁尾切換屆次。
 
 改完跑 `npm run lint`、`npm run generate`、`npm test`。本機已經有 Chromium 時可以用 `CHROMIUM_PATH=<執行檔路徑> npm test`。CI 在 PR、部署、每日更新都會跑，測不過就不部署（部署流程在更新搜尋索引之前測）。

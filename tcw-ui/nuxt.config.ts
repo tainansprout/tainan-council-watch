@@ -110,6 +110,11 @@ export default defineNuxtConfig({
     port: Number(process.env.SERVER_PORT) || 3000,
     host: process.env.SERVER_HOST || 'localhost'
   },
+
+  // 不用 import map 解析 #entry：Safari 16.4 以前（舊 iOS）不支援，整站的 JavaScript 都載不進來
+  experimental: {
+    entryImportMap: false
+  },
   compatibilityDate: '2026-10-01',
 
   // /data/{屆}/ 給 MCP 和其他程式讀：議員清單、全站搜尋索引，以及每位議員的質詢原始檔（sayit/{id}.json）

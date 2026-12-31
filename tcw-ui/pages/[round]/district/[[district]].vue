@@ -26,7 +26,7 @@ export default defineNuxtComponent({
       query: districtId ? { district: districtId } : {}
     })
     if (error.value) {
-      await navigateTo(`/${DEFAULT_ROUND}`)
+      await leaveBrokenPage(`/${DEFAULT_ROUND}/`)
     } else if (districtId && !data.value.meta) {
       await navigateTo(`/${round}`)
     }

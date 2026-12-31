@@ -12,6 +12,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     app: nuxtApp.vueApp,
     dsn: sentryDsn,
     release,
+    // _payload.json 載入失敗（斷線、爬蟲擋掉請求）時 Nuxt 印的 console.error，量很大但沒辦法處理
+    ignoreErrors: [/^\[NUXT_E7002\]$/],
     integrations: [Sentry.captureConsoleIntegration({ levels: ['error', 'warn'] })]
   })
 })
