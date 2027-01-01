@@ -57,7 +57,7 @@ export default defineNuxtComponent({
     const round = route.params.round || DEFAULT_ROUND
     const { data, error } = await useFetch(`/api/council/${round}/interpellation`)
     if (error.value) {
-      await navigateTo(`/${DEFAULT_ROUND}/interpellation`)
+      await leaveBrokenPage(`/${DEFAULT_ROUND}/interpellation/`)
     }
     useFriendlyHead(() => ({
       title: `搜質詢（${number2zh(round)}屆）`,

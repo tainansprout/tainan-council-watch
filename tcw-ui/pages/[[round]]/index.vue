@@ -29,7 +29,7 @@ export default defineNuxtComponent({
     const round = route.params.round || DEFAULT_ROUND
     const { data, error } = await useFetch(`/api/council/${round}/landing`)
     if (error.value) {
-      await navigateTo(`/${DEFAULT_ROUND}`)
+      await leaveBrokenPage(`/${DEFAULT_ROUND}/`)
     }
     useFriendlyHead(() => ({
       title: `${number2zh(round)}屆`,

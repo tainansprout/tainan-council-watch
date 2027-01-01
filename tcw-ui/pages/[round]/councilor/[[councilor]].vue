@@ -48,7 +48,7 @@ export default defineNuxtComponent({
       query: councilorId ? { councilor: councilorId } : {}
     })
     if (error.value) {
-      await navigateTo(`/${DEFAULT_ROUND}/councilor`)
+      await leaveBrokenPage(`/${DEFAULT_ROUND}/councilor/`)
     }
     const councilor = computed(() => data.value?.councilor || null)
     useFriendlyHead(() => {
